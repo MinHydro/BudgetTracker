@@ -5,6 +5,4 @@ public interface RecurringItem {
   public double getMonthlyAmount();
   public boolean isExpired();
   void reduceMonth();
-
-  
 }

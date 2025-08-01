@@ -2,6 +2,7 @@ public abstract class AbstractRecurringItem implements RecurringItem {
     protected String name;
     protected double totalAmount;
     protected int duration;
+    
 
     public AbstractRecurringItem(String name, double totalAmount, int duration) {
         this.name = name;
@@ -39,4 +40,5 @@ public abstract class AbstractRecurringItem implements RecurringItem {
     public void reduceMonth() {
         duration--;
     }
+    
 }
