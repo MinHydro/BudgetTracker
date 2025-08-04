@@ -12,12 +12,12 @@ public class BudgetApp {
         User currentUser = userManager.handleLogin(scanner);
         BudgetManager manager = new BudgetManager(currentUser.getBudgetData());
 
-        showMenu(scanner, manager, userManager, currentUser);
+        showMenu(scanner, manager, userManager);
 
         scanner.close();
     }
 
-    private static void showMenu(Scanner scanner, BudgetManager manager, UserManager userManager, User currentUser) {
+    private static void showMenu(Scanner scanner, BudgetManager manager, UserManager userManager) {
         boolean running = true;
         String choice;
 

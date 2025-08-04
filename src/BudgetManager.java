@@ -149,15 +149,43 @@ public class BudgetManager {
                 System.out.println(" - Monthly Savings Needed: $" + String.format("%.2f", monthly));
                 System.out.println(" - Remaining: $" + String.format("%.2f", remaining));
                 System.out.println("------------------------------------");
+
             }
         }   
+        while (true) { 
+            if(data.getGoals().isEmpty()) {
+                break;
+            }
+        
+            System.out.println("\n Would you like to remove a goal? (y/n)");
+            String choice = scanner.nextLine().trim();
+            
+            if(!choice.equals("y")) break;
+            
 
+            System.out.println("\nEnter name of goal want to remove: ");
+            String name = scanner.nextLine().trim();
+
+            boolean success = removeItem("goal", name);
+            if(success){
+                System.out.println("goal removed.");
+            }
+            else{
+                System.out.println("goal not found or already removed.");
+            }
+        }
     System.out.print("\nPress Enter to return to main menu...");
     scanner.nextLine();
     }
 
 
-    //remove item from budget tracking
+    /**
+    * Remove an item from the data storage.
+    * @param type the string type of item need to remove
+    * @param name the string of the name with the key to be remove.
+    * @precondition both of the parameters are not null.
+    * @throws IllegalArgumentException when the array is unsorted.
+    */
     public boolean removeItem(String type, String name) {
         if(type == null || name == null || name.trim().isEmpty()) {
             return false;
@@ -169,6 +197,7 @@ public class BudgetManager {
         switch (normalizedType) {
             case "expense" -> {
                 HashMap<String, Expense> expenses = data.getExpenses();
+                //check if the expense exists
                 if (expenses.containsKey(normalizedName)) {
                     expenses.remove(normalizedName);
                     return true;
@@ -176,6 +205,7 @@ public class BudgetManager {
             }
             case "goal" -> {
                 HashMap<String, Goal> goals = data.getGoals();
+                //check if the goal exists
                 if (goals.containsKey(normalizedName)) {
                     goals.remove(normalizedName);
                     return true;
