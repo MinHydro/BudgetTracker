@@ -51,13 +51,12 @@ public class BudgetApp {
                         addMonthlyGoal(scanner, manager);
                         userManager.saveUsers();
                     }
-                    case "4" -> manager.showMonthlyBreakdown();
+                    case "4" -> manager.showMonthlyBreakdown(scanner);  // ✅ Fixed
                     case "5" -> {
                         manager.advanceOneMonth();
                         userManager.saveUsers();
                     }
-                    case "6" -> manager.showGoalProgress();
-                    
+                    case "6" -> manager.showGoalProgress(scanner);  // ✅ Fixed
                     case "X" -> {
                         userManager.logout();
                         running = false;
@@ -70,6 +69,8 @@ public class BudgetApp {
         }
     }
 
+
+    //
     private static void addIncome(Scanner scanner, BudgetManager manager) {
         System.out.print("Enter income source (e.g., Job, Freelance): ");
         String source = scanner.nextLine();
@@ -170,4 +171,6 @@ public class BudgetApp {
         manager.addGoal(goal, amount, months);
         System.out.println("Goal added successfully!");
     }
+
+    
 }
